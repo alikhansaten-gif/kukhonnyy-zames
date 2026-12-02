@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>function TL(){try{void top.location.href;return top.location}catch(e){return location}}</script>
-<script>(function(){var V="1.1.8";try{var o=JSON.parse(localStorage.getItem("ota")||"null");if(!o||!o.v||!o.h)return;var a=String(o.v).split(".").map(Number),b=V.split(".").map(Number),n=0;for(var i=0;i<4;i++){var d=(a[i]||0)-(b[i]||0);if(d){n=d>0?1:-1;break}}if(n<=0)return;var f=+localStorage.getItem("otaFail")||0;if(f>=2){localStorage.removeItem("ota");localStorage.removeItem("otaFail");return}localStorage.setItem("otaFail",String(f+1));window.stop();var f=document.createElement("iframe");f.srcdoc=o.h;f.setAttribute("allow","microphone; fullscreen; autoplay; clipboard-write");f.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#241816";document.documentElement.appendChild(f)}catch(e){}})();</script>
+<script>function TL(){try{void top.location.href;return top.location}catch(e){return location}}try{(function(){var fe=window.frameElement;if(!fe||!fe.hasAttribute("srcdoc"))return;var P=parent,pd=P.document;if(P.__esc){return}P.__esc=1;var h=fe.srcdoc;setTimeout(function(){try{pd.open();pd.write(h.replace(/<!DOCTYPE[^>]*>/i,""));pd.close()}catch(e){}setTimeout(function(){try{if(P.document.querySelector("iframe[srcdoc]")){P.localStorage.removeItem("ota");P.location.reload()}}catch(e){}},2500)},0)})()}catch(e){}</script>
+<script>(function(){var V="1.2.0";try{var o=JSON.parse(localStorage.getItem("ota")||"null");if(!o||!o.v||!o.h)return;var a=String(o.v).split(".").map(Number),b=V.split(".").map(Number),n=0;for(var i=0;i<4;i++){var d=(a[i]||0)-(b[i]||0);if(d){n=d>0?1:-1;break}}if(n<=0)return;var f=+localStorage.getItem("otaFail")||0;if(f>=2){localStorage.removeItem("ota");localStorage.removeItem("otaFail");return}localStorage.setItem("otaFail",String(f+1));window.__OTA=o.v;document.write(o.h.replace(/<!DOCTYPE[^>]*>/i,"")+'<plaintext style="display:none">')}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кухонный замес 3D</title>
@@ -640,7 +640,7 @@ async function joinRoom(code,onSt){onSt=onSt||(()=>{});NET.role="guest";NET.code
   return fin}
 const copyTxt=t=>{try{navigator.clipboard.writeText(t)}catch(e){}const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(e){}x.remove()};
 /* ---------- обновления ---------- */
-const APP_VERSION="1.1.8";setTimeout(()=>{try{localStorage.setItem("otaFail","0")}catch(e){}},4000);
+const APP_VERSION="1.2.0";setTimeout(()=>{try{localStorage.setItem("otaFail","0")}catch(e){}},4000);
 const UPDATE_URL="https://alikhansaten-gif.github.io/kukhonnyy-zames/version.json"; /* вставь сюда ссылку на version.json, например https://ИМЯ.github.io/chef/version.json */
 let updInfo=null,dismissedV="";
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
